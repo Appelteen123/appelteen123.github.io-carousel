@@ -1,0 +1,94 @@
+:root {
+      color-scheme: light;
+      font-family: "Trebuchet MS", "Avenir Next", Avenir, sans-serif;
+      background: #f48ac5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(118deg, #ff9a54 0%, #ffd76b 24%, #f48ac5 49%, #a68ae8 74%, #88d9ee 100%);
+    }
+
+    .rijen {
+      display: grid;
+      width: min(96vw, 1600px);
+      height: min(88vh, 900px);
+      height: min(88svh, 900px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr);
+      gap: clamp(12px, 3vw, 30px);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .rij {
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border: 2px solid #ffffff80;
+      border-radius: clamp(18px, 3vw, 32px);
+      background: #ffffff20;
+      box-shadow: 0 12px 35px #49346c20, inset 0 1px 0 #ffffff60;
+      backdrop-filter: blur(8px);
+    }
+
+    .symbol-track {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+    }
+
+    .symbool {
+      display: grid;
+      place-items: center;
+    }
+
+    .symbool--midden {
+      opacity: 1;
+      border-top: 2px solid #fff1a1b0;
+      border-bottom: 2px solid #fff1a1b0;
+      background: #ffffff24;
+    }
+
+    .shape {
+      display: block;
+      width: clamp(48px, 12vw, 150px);
+      height: clamp(48px, 12vw, 150px);
+      object-fit: contain;
+      filter: drop-shadow(0 10px 12px #49346c35);
+    }
+
+    .rij.rolling .symbol-track {
+      height: 400%;
+      grid-template-rows: repeat(12, minmax(0, 1fr));
+      animation: roll-down var(--spin-duration, 2800ms) cubic-bezier(.16, .7, .2, 1) forwards;
+    }
+
+    @keyframes roll-down {
+      from { transform: translateY(-75%); }
+      to { transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      .rijen {
+        width: 96vw;
+        height: min(84vh, 720px);
+        height: min(84svh, 720px);
+        gap: 8px;
+      }
+      .rij { border-radius: 18px; }
+      .shape { width: clamp(40px, 12vw, 68px); height: clamp(40px, 12vw, 68px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rij.rolling .symbol-track { animation: none; }
+    }
