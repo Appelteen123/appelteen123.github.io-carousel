@@ -1,15 +1,50 @@
 body {
+      --pointer-x: 50%;
+      --pointer-y: 50%;
+      --gradient-x: 50%;
+      --gradient-y: 50%;
       display: grid;
+      position: relative;
       min-width: 320px;
       min-height: 100vh;
       min-height: 100svh;
       margin: 0;
       place-items: center;
       overflow: hidden;
-      background: linear-gradient(118deg, #ff9a54 0%, #ffd76b 24%, #f48ac5 49%, #a68ae8 74%, #88d9ee 100%);
+      isolation: isolate;
+      background-image:
+        radial-gradient(ellipse at var(--pointer-x) var(--pointer-y), #ff6400d9 0%, #ff439aa8 30%, #35cfff00 62%),
+        linear-gradient(118deg, #ff6200 0%, #ff9c00 18%, #ffd627 30%, #ff4d72 50%, #ee2caa 70%, #8141e8 86%, #30cfff 100%);
+      background-size: 100% 100%, 160% 160%;
+      background-position: center, var(--gradient-x) var(--gradient-y);
+      transition: background-position 350ms ease-out;
     }
 
     * { box-sizing: border-box; }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: -18%;
+      background:
+        radial-gradient(circle at var(--pointer-x) var(--pointer-y), #ff6a00d9 0%, #ff268fc0 22%, transparent 52%),
+        radial-gradient(circle at calc(100% - var(--pointer-x)) calc(100% - var(--pointer-y)), #8141e8c0 0%, #30cfff90 28%, transparent 50%),
+        radial-gradient(ellipse at 30% 70%, #ff8a00a8 0%, transparent 56%);
+      content: "";
+      filter: blur(24px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.background-burst::before {
+      animation: background-burst 900ms ease-in-out;
+    }
+
+    @keyframes background-burst {
+      0% { opacity: 0.2; transform: scale(0.9) rotate(0deg); filter: blur(24px) hue-rotate(0deg); }
+      50% { opacity: 0.9; transform: scale(1.08) rotate(8deg); filter: blur(32px) hue-rotate(75deg); }
+      100% { opacity: 0.2; transform: scale(0.9) rotate(0deg); filter: blur(24px) hue-rotate(0deg); }
+    }
 
     .rijen {
       display: grid;
@@ -81,6 +116,8 @@ body {
 
     @media (prefers-reduced-motion: reduce) {
       .rij.rolling .symbol-track { animation: none; }
+      body { transition: none; }
+      body.background-burst::before { animation: none; }
     }
 
     .pagina-link {
