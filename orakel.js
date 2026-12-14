@@ -1,20 +1,45 @@
 const vibes = [
-  { emoji: "🔍", text: "Ontdekken bij" },
-  { emoji: "🍔", text: "Eet of drink iets bij" },
-  { emoji: "🎧", text: "Luister naar muziek bij" },
-  { emoji: "🎮", text: "Speel een game bij" },
-  { emoji: "🤝", text: "Ontmoet mensen bij" }
+  { key: "discover", emoji: "🔍", text: "Ontdekken bij" },
+  { key: "eat-drink", emoji: "🍔", text: "Eet of drink iets bij" },
+  { key: "music", emoji: "🎧", text: "Luister naar muziek bij" },
+  { key: "game", emoji: "🎮", text: "Speel een game bij" },
+  { key: "meet-people", emoji: "🤝", text: "Ontmoet mensen bij" }
 ];
 
 const stops = [
-  { emoji: "🏨", text: "Hotel Nassau" },
-  { emoji: "🏙️", text: "Grote Markt" },
-  { emoji: "🍽️", text: "De Rooi Pannen" },
-  { emoji: "🛹", text: "Pier 15" },
-  { emoji: "⛪", text: "Grote Kerk" }
+  { key: "hotel-nassau", emoji: "🏨", text: "Hotel Nassau" },
+  { key: "grote-markt", emoji: "🏙️", text: "Grote Markt" },
+  { key: "de-rooi-pannen", emoji: "🍽️", text: "De Rooi Pannen" },
+  { key: "pier-15", emoji: "🛹", text: "Pier 15" },
+  { key: "grote-kerk", emoji: "⛪", text: "Grote Kerk" },
+  { key: "bruine-pij", emoji: "🍺", text: "Cafe de Bruine Pij" }
 ];
 
+const unavailableStopsByVibe = {
+  music: ["grote-kerk", "grote-markt"],
+  game: ["de-rooi-pannen", "grote-kerk", "grote-markt", "pier-15"]
+};
+
 let isSpinning = false;
+
+function randomItem(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function getAllowedStops(vibe) {
+  const unavailableStops = unavailableStopsByVibe[vibe.key] || [];
+  return stops.filter((stop) => !unavailableStops.includes(stop.key));
+}
+
+function showVibe(vibe) {
+  document.querySelector("#emoji1").textContent = vibe.emoji;
+  document.querySelector("#text1").textContent = vibe.text;
+}
+
+function showStop(stop) {
+  document.querySelector("#emoji2").textContent = stop.emoji;
+  document.querySelector("#text2").textContent = stop.text;
+}
 
 function spin() {
   if (isSpinning) return;
@@ -22,31 +47,35 @@ function spin() {
 
   const box1 = document.querySelector("#box1");
   const box2 = document.querySelector("#box2");
+  const finalVibe = randomItem(vibes);
+  const allowedStops = getAllowedStops(finalVibe);
+  const finalStop = randomItem(allowedStops);
   box1.classList.add("spinning");
   box2.classList.add("spinning");
 
   const interval1 = window.setInterval(() => {
-    const result = vibes[Math.floor(Math.random() * vibes.length)];
-    document.querySelector("#emoji1").textContent = result.emoji;
-    document.querySelector("#text1").textContent = result.text;
-  }, 80);
-
-  const interval2 = window.setInterval(() => {
-    const result = stops[Math.floor(Math.random() * stops.length)];
-    document.querySelector("#emoji2").textContent = result.emoji;
-    document.querySelector("#text2").textContent = result.text;
+    const vibe = randomItem(vibes);
+    showVibe(vibe);
+    showStop(randomItem(getAllowedStops(vibe)));
   }, 80);
 
   window.setTimeout(() => {
     window.clearInterval(interval1);
+    showVibe(finalVibe);
+    showStop(randomItem(allowedStops));
     box1.classList.remove("spinning");
-  }, 1500);
 
-  window.setTimeout(() => {
-    window.clearInterval(interval2);
-    box2.classList.remove("spinning");
-    isSpinning = false;
-  }, 2300);
+    const interval2 = window.setInterval(() => {
+      showStop(randomItem(allowedStops));
+    }, 80);
+
+    window.setTimeout(() => {
+      window.clearInterval(interval2);
+      showStop(finalStop);
+      box2.classList.remove("spinning");
+      isSpinning = false;
+    }, 800);
+  }, 1500);
 }
 
 document.querySelector(".orakel-rollen").addEventListener("click", spin);
