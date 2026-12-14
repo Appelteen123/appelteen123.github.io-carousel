@@ -1,12 +1,4 @@
-:root {
-      color-scheme: light;
-      font-family: "Trebuchet MS", "Avenir Next", Avenir, sans-serif;
-      background: #f48ac5;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
+body {
       display: grid;
       min-width: 320px;
       min-height: 100vh;
@@ -16,6 +8,8 @@
       overflow: hidden;
       background: linear-gradient(118deg, #ff9a54 0%, #ffd76b 24%, #f48ac5 49%, #a68ae8 74%, #88d9ee 100%);
     }
+
+    * { box-sizing: border-box; }
 
     .rijen {
       display: grid;
@@ -42,7 +36,6 @@
 
     .symbol-track {
       display: grid;
-      width: 100%;
       height: 100%;
       grid-template-rows: repeat(3, minmax(0, 1fr));
     }
@@ -53,7 +46,6 @@
     }
 
     .symbool--midden {
-      opacity: 1;
       border-top: 2px solid #fff1a1b0;
       border-bottom: 2px solid #fff1a1b0;
       background: #ffffff24;
@@ -80,15 +72,88 @@
 
     @media (max-width: 520px) {
       .rijen {
-        width: 96vw;
         height: min(84vh, 720px);
         height: min(84svh, 720px);
         gap: 8px;
       }
-      .rij { border-radius: 18px; }
       .shape { width: clamp(40px, 12vw, 68px); height: clamp(40px, 12vw, 68px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .rij.rolling .symbol-track { animation: none; }
+    }
+
+    .sync-status,
+    .display-link {
+      position: fixed;
+      bottom: 12px;
+      color: #fff;
+      font: 600 14px/1.4 system-ui, sans-serif;
+      text-shadow: 0 1px 5px #49346c80;
+    }
+
+    .sync-status {
+      left: 16px;
+      margin: 0;
+    }
+
+    .display-link {
+      right: 16px;
+    }
+
+    .display-page {
+      padding: 24px;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+
+    .display-card {
+      width: min(100%, 760px);
+      padding: clamp(24px, 5vw, 56px);
+      border: 2px solid #ffffff80;
+      border-radius: 28px;
+      background: #ffffff24;
+      box-shadow: 0 12px 35px #49346c20, inset 0 1px 0 #ffffff60;
+      backdrop-filter: blur(8px);
+    }
+
+    .display-card h1 {
+      margin-top: 0;
+      font-size: clamp(28px, 5vw, 48px);
+    }
+
+    .event-name {
+      margin: 32px 0;
+      font-size: clamp(32px, 7vw, 72px);
+      font-weight: 700;
+    }
+
+    .display-card button {
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+      color: #49346c;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .display-card button:disabled {
+      cursor: not-allowed;
+      opacity: .6;
+    }
+
+    .display-help {
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 520px) {
+      .sync-status,
+      .display-link {
+        bottom: 8px;
+        font-size: 11px;
+      }
+      .sync-status { max-width: 65%; }
     }
