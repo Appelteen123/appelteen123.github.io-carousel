@@ -25,25 +25,42 @@ body {
     body::before {
       position: fixed;
       z-index: -1;
-      inset: -18%;
+      inset: 0;
       background:
         radial-gradient(circle at var(--pointer-x) var(--pointer-y), #ff6a00d9 0%, #ff268fc0 22%, transparent 52%),
         radial-gradient(circle at calc(100% - var(--pointer-x)) calc(100% - var(--pointer-y)), #8141e8c0 0%, #30cfff90 28%, transparent 50%),
         radial-gradient(ellipse at 30% 70%, #ff8a00a8 0%, transparent 56%);
       content: "";
-      filter: blur(24px);
       opacity: 0;
       pointer-events: none;
     }
 
     body.background-burst::before {
-      animation: background-burst 900ms ease-in-out;
+      animation: background-burst 600ms ease-in-out;
     }
 
     @keyframes background-burst {
-      0% { opacity: 0.2; transform: scale(0.9) rotate(0deg); filter: blur(24px) hue-rotate(0deg); }
-      50% { opacity: 0.9; transform: scale(1.08) rotate(8deg); filter: blur(32px) hue-rotate(75deg); }
-      100% { opacity: 0.2; transform: scale(0.9) rotate(0deg); filter: blur(24px) hue-rotate(0deg); }
+      0% { opacity: 0.15; transform: scale(0.98); }
+      50% { opacity: 0.7; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+
+    body.is-spinning {
+      transition: none;
+    }
+
+    body.is-spinning.background-burst::before {
+      animation: background-burst-light 300ms ease-out;
+    }
+
+    @keyframes background-burst-light {
+      from { opacity: 0.25; }
+      to { opacity: 0; }
+    }
+
+    body.is-spinning .rij,
+    body.is-spinning .orakel-rol {
+      backdrop-filter: none;
     }
 
     .rijen {
@@ -92,6 +109,10 @@ body {
       height: clamp(48px, 12vw, 150px);
       object-fit: contain;
       filter: drop-shadow(0 10px 12px #49346c35);
+    }
+
+    body.is-spinning .shape {
+      filter: none;
     }
 
     .rij.rolling .symbol-track {
@@ -220,7 +241,7 @@ body {
     }
 
     .orakel-rol.spinning .orakel-uitkomst {
-      filter: blur(4px);
+      opacity: 0.75;
       transform: scale(0.95);
     }
 

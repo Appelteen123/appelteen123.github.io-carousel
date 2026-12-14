@@ -44,6 +44,7 @@ function showStop(stop) {
 function spin() {
   if (isSpinning) return;
   isSpinning = true;
+  document.body.classList.add("is-spinning");
 
   const box1 = document.querySelector("#box1");
   const box2 = document.querySelector("#box2");
@@ -74,6 +75,7 @@ function spin() {
       showStop(finalStop);
       box2.classList.remove("spinning");
       isSpinning = false;
+      document.body.classList.remove("is-spinning");
     }, 800);
   }, 1500);
 }

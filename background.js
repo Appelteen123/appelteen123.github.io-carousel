@@ -3,11 +3,11 @@ let pointerFrame = 0;
 let burstTimeout = 0;
 
 document.addEventListener("pointermove", (event) => {
-  if (pointerFrame) return;
+  if (pageBody.classList.contains("is-spinning") || pointerFrame) return;
+  const pointerX = (event.clientX / window.innerWidth) * 100;
+  const pointerY = (event.clientY / window.innerHeight) * 100;
 
   pointerFrame = window.requestAnimationFrame(() => {
-    const pointerX = (event.clientX / window.innerWidth) * 100;
-    const pointerY = (event.clientY / window.innerHeight) * 100;
     pageBody.style.setProperty("--pointer-x", `${pointerX}%`);
     pageBody.style.setProperty("--pointer-y", `${pointerY}%`);
     pageBody.style.setProperty("--gradient-x", `${100 - pointerX}%`);

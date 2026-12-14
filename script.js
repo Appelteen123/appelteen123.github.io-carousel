@@ -58,6 +58,7 @@
       if (spinning) return;
 
       spinning = true;
+      document.body.classList.add("is-spinning");
       const middleSymbols = getMiddleSymbols();
       reels.forEach((reel, index) => {
         const track = reel.querySelector(".symbol-track");
@@ -80,7 +81,10 @@
           );
           reel.classList.remove("rolling");
           track.style.removeProperty("--spin-duration");
-          if (index === reels.length - 1) spinning = false;
+          if (index === reels.length - 1) {
+            spinning = false;
+            document.body.classList.remove("is-spinning");
+          }
         }, spinDuration);
       });
     }
