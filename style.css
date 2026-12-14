@@ -82,3 +82,136 @@ body {
     @media (prefers-reduced-motion: reduce) {
       .rij.rolling .symbol-track { animation: none; }
     }
+
+    .pagina-link {
+      position: fixed;
+      right: 16px;
+      bottom: 14px;
+      z-index: 1;
+      padding: 9px 14px;
+      border: 1px solid #ffffff80;
+      border-radius: 999px;
+      background: #ffffff20;
+      color: #fff;
+      font: 600 14px/1.2 system-ui, sans-serif;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .orakel-pagina {
+      padding: 20px;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+
+    .orakel {
+      display: grid;
+      width: min(96vw, 1600px);
+      height: min(88vh, 900px);
+      height: min(88svh, 900px);
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    .orakel-titel {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(22px, 3vw, 40px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-shadow: 0 3px 12px #49346c50;
+    }
+
+    .orakel-rollen {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 3vw, 30px);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .orakel-rol {
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: clamp(16px, 3vw, 36px);
+      padding: clamp(16px, 3vw, 40px);
+      overflow: hidden;
+      border: 2px solid #ffffff80;
+      border-radius: clamp(18px, 3vw, 32px);
+      background: #ffffff20;
+      box-shadow: 0 12px 35px #49346c20, inset 0 1px 0 #ffffff60;
+      backdrop-filter: blur(8px);
+    }
+
+    .orakel-label {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(18px, 2.5vw, 36px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .orakel-uitkomst {
+      display: grid;
+      min-height: 0;
+      align-content: center;
+      justify-items: center;
+      gap: clamp(12px, 2vw, 24px);
+      padding: 16px;
+      border-top: 2px solid #fff1a1b0;
+      border-bottom: 2px solid #fff1a1b0;
+      background: #ffffff24;
+      text-align: center;
+      transition: filter 120ms ease, transform 120ms ease;
+    }
+
+    .orakel-emoji {
+      font-size: clamp(56px, 12vw, 150px);
+      line-height: 1;
+    }
+
+    .orakel-tekst {
+      margin: 0;
+      font-size: clamp(18px, 3.5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .orakel-rol.spinning .orakel-uitkomst {
+      filter: blur(4px);
+      transform: scale(0.95);
+    }
+
+    .orakel-hint {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(14px, 1.5vw, 18px);
+      opacity: 0.8;
+    }
+
+    .orakel-terug {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 1;
+      color: #fff;
+      font: 600 14px/1.4 system-ui, sans-serif;
+      text-shadow: 0 1px 5px #49346c80;
+    }
+
+    @media (max-width: 520px) {
+      .orakel-pagina { padding: 12px; }
+      .orakel {
+        height: min(84vh, 720px);
+        height: min(84svh, 720px);
+      }
+      .orakel-rollen { gap: 8px; }
+      .orakel-rol { padding: 12px 8px; gap: 16px; }
+      .orakel-tekst { font-size: clamp(16px, 4vw, 24px); }
+      .pagina-link { right: 8px; bottom: 8px; font-size: 12px; }
+    }
